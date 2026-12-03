@@ -1,0 +1,29 @@
+
+name: AWS IAM Operations
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  iam-management:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::YOUR_ACCOUNT_ID:role/GitHubIAMOperationsRole
+          aws-region: ap-south-1
+
+      - name: Verify AWS Connection
+        run: aws sts get-caller-identity
+
+      - name: Execute IAM Script
+        run: bash scripts/iam-operations.sh
